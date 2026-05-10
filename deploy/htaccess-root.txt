@@ -1,0 +1,5 @@
+# .htaccess to place at site root if document root is project root
+# (Not needed if document root is set to public/)
+RewriteEngine On
+RewriteRule ^$ public/ [L]
+RewriteRule (.*) public/$1 [L]

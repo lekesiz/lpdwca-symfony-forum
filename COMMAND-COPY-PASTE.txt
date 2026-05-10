@@ -1,0 +1,3 @@
+Terminal aç ve bunu kopyala/yapıştır:
+
+cd "$HOME/Library/CloudStorage/GoogleDrive-mikaillekesiz@gmail.com/Drive'ım/Drive/unistra/forum-symfony-repo-content" && bash PUSH-TO-GITHUB.command

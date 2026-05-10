@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Forum LP DWCA{% endblock %}
+
+{% block hero %}
+    <section class="hero">
+        <div class="container text-center text-white">
+            <i class="bi bi-chat-square-quote display-4 d-block mb-3" style="color: var(--forum-accent);"></i>
+            <h1 class="display-5 fw-bold mb-2">Bienvenue, {{ student }} !</h1>
+            <p class="lead opacity-75 mb-0">
+                Forum de discussion - Projet pédagogique LP DWCA 2025/2026
+            </p>
+        </div>
+    </section>
+{% endblock %}
+
+{% block body %}
+    <h2 class="mb-4 mt-3"><i class="bi bi-collection me-2 text-primary"></i>Catégories</h2>
+
+    <div class="row g-3">
+        {% for category in categories %}
+            <div class="col-md-12">
+                <a href="{{ path('category_show', {id: category.id}) }}" class="text-decoration-none text-dark">
+                    <div class="card card-forum">
+                        <div class="card-body p-4 d-flex align-items-center">
+                            <div class="category-icon me-4">
+                                <i class="bi bi-{{ category.slug == 'symfony' ? 'gear' : (category.slug == 'general' ? 'chat-dots' : 'three-dots') }}"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1 text-primary fw-bold">{{ category.name }}</h5>
+                                <p class="mb-0 text-muted">{{ category.description ?? 'Pas de description' }}</p>
+                            </div>
+                            <div class="text-end">
+                                <div class="h4 mb-0 text-primary fw-bold">{{ category.topicsCount }}</div>
+                                <small class="text-muted">sujet{{ category.topicsCount > 1 ? 's' : '' }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% else %}
+            <div class="col"><div class="card card-forum"><div class="card-body">Aucune catégorie pour le moment.</div></div></div>
+        {% endfor %}
+    </div>
+{% endblock %}

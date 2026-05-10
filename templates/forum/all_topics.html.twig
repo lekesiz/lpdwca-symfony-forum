@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tous les sujets - Forum{% endblock %}
+{% block body %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('home') }}"><i class="bi bi-house-door"></i></a></li>
+            <li class="breadcrumb-item active">Tous les sujets</li>
+        </ol>
+    </nav>
+    <h1 class="mb-4"><i class="bi bi-list-ul text-primary me-2"></i>Tous les sujets</h1>
+
+    <div class="card card-forum">
+    <table class="table table-hover mb-0">
+        <thead class="table-dark">
+            <tr><th>Titre</th><th>Catégorie</th><th>Auteur</th><th class="text-center">Messages</th><th class="text-center">Vues</th><th>Mise à jour</th></tr>
+        </thead>
+        <tbody>
+        {% for topic in topics %}
+            <tr>
+                <td><a href="{{ path('topic_show', {id: topic.id}) }}" class="fw-semibold text-decoration-none">{{ topic.title }}</a></td>
+                <td><span class="badge bg-secondary">{{ topic.category.name }}</span></td>
+                <td><i class="bi bi-person-circle"></i> {{ topic.author.username }}</td>
+                <td class="text-center">{{ topic.posts|length }}</td>
+                <td class="text-center">{{ topic.viewCount }}</td>
+                <td class="text-muted small">{{ topic.updatedAt|date('d/m H:i') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% endblock %}

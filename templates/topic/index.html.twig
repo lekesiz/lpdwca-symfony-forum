@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Topic index{% endblock %}
+
+{% block body %}
+    <h1>Topic index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Slug</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>IsLocked</th>
+                <th>IsPinned</th>
+                <th>ViewCount</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for topic in topics %}
+            <tr>
+                <td>{{ topic.id }}</td>
+                <td>{{ topic.title }}</td>
+                <td>{{ topic.slug }}</td>
+                <td>{{ topic.createdAt ? topic.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ topic.updatedAt ? topic.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ topic.isLocked ? 'Yes' : 'No' }}</td>
+                <td>{{ topic.isPinned ? 'Yes' : 'No' }}</td>
+                <td>{{ topic.viewCount }}</td>
+                <td>
+                    <a href="{{ path('app_topic_show', {'id': topic.id}) }}">show</a>
+                    <a href="{{ path('app_topic_edit', {'id': topic.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_topic_new') }}">Create new</a>
+{% endblock %}
